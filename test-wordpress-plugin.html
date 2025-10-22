@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WP Org Chart Plugin - Browser Test</title>
+    
+    <!-- Bootstrap CSS for responsive grid classes -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        /* Test page styling */
+        body {
+            padding: 20px;
+            background: #151515;
+            color: white;
+        }
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        /* Org Chart CSS - Refactored (no pseudo-elements for lines) */
+        .no-padding{
+          padding:0;
+        }
+        h5, h6 {
+            color: rgb(139, 123, 193);
+        }
+        img {
+            height: auto;
+            max-width: 100%;
+        }
+
+        /* ORG CHART  */
+        .org-chart .board {
+          margin: 0 auto;
+          display: inline-block;
+          position: relative;
+        }
+        .org-chart ul {
+          padding: 0;
+          margin: 30px 0;
+          list-style: none;
+        }
+        .org-chart ul li {
+          position: relative;
+        }
+        .org-chart ul li .member {
+          display: block;
+          border: 3px solid #999;
+          text-align: center;
+          overflow: hidden;
+          text-decoration: none;
+          color: black;
+          font-size: 12px;
+          -webkit-transition: all linear .1s;
+          -moz-transition: all linear .1s;
+          transition: all linear .1s;
+          background: #251234;
+          padding: 15px 10px;
+          margin-bottom: 10px;
+        }
+        .org-chart ul li .member img{
+          margin:0 auto 10px;
+        }
+
+        .org-chart ul.level2 {
+            margin: 40px auto;
+            padding: 0;
+        }
+
+        .org-chart .departments {
+          width: 100%;
+          display: inline-block;
+          clear: both;
+          margin-top: 40px;
+        }
+
+        .org-chart .department {
+            border-left: 2px solid #999;
+            width: 13%;
+            float: left;
+            margin: 0px 7px;
+        }
+
+        .org-chart .department li {
+          padding-left: 25px;
+          border-bottom: 2px solid #CE8948;
+          height: 80px;
+        }
+
+        /* SVG Lines Overlay */
+        .org-chart-lines {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          pointer-events: none;
+          z-index: 1;
+        }
+
+        /* MEDIA QUERIES */
+        @media all and (max-width: 767px) {
+          
+          .org-chart .departments {
+            margin-top: -17px;
+          }
+          
+          .org-chart ul.level3 li .member {
+            margin-bottom: 22px;
+            padding: 0;
+          }
+          
+          .org-chart ul.level3 .photo img {
+            margin: 0;
+          }
+          
+          .org-chart .board {
+            margin: 0px;
+            width: 100%;
+          }
+          
+          .org-chart .department {
+            float: none;
+            width: 100%;
+            margin-left: 0;
+            background: #F5EEC9;
+            margin-bottom: 40px;
+          }
+          
+          .org-chart .department:before {
+            content: "";
+            display: block;
+            position: absolute;
+            width: 15px;
+            height: 60px;
+            border-left: 2px solid #CE8948;
+            z-index: 1;
+            top: -45px;
+            left: 0%;
+            margin-left: -2px;
+          }
+          
+          .org-chart .department:after {
+            display: none;
+          }
+          
+          .org-chart .department:first-child:before {
+            display: none;
+          }
+          
+          .org-chart ul.level3 .info {
+            padding: 10% 0 0;
+          }
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <!-- WordPress Plugin Output Simulation -->
+        <div class="org-chart-wrapper" style="position: relative;">
+            <div class="row">
+                <div class="col-xs-12">
+                   <figure class="org-chart">
+                    <div class="board">
+                      <ul class="col-xs-12 level1">
+                        <li class="col-xs-6">
+                          <div class="member">
+                            <div class="info"><h5>John Smith</h5><h6>President</h6></div>
+                          </div>  
+                        </li>
+                        <li class="col-xs-6">
+                          <div class="member">
+                            <div class="info"><h5>Robert Johnson</h5><h6>CEO</h6></div>
+                          </div>  
+                        </li>
+                      </ul>
+                      <ul class="col-xs-12 level2">
+                        <li class="col-xs-4 col-xs-push-4">
+                          <div class="member">
+                            <div class="info"><h5>Jane Doe</h5><h6>Vice-President</h6></div>
+                          </div>  
+                        </li>
+                      </ul>
+                      <ul class="departments level3">
+                        <li class="col-xs-4">
+                          <div class="member">
+                            <div class="info col-xs-12"><h5>Sarah Wilson</h5><h6>Board Member</h6></div>
+                          </div>  
+                        </li>
+                        <li class="col-xs-4">
+                          <div class="member">
+                            <div class="info col-xs-12"><h5>David Brown</h5><h6>Board Member</h6></div>
+                          </div>  
+                        </li>
+                        <li class="col-xs-4">
+                          <div class="member">
+                            <div class="info col-xs-12"><h5>Lisa Davis</h5><h6>Board Member</h6></div>
+                          </div>  
+                        </li>
+                      </ul>
+                    </div>
+                  </figure>
+                </div>
+            </div>
+        </div>
+        
+        <div style="margin-top: 40px; text-align: center; color: #999;">
+            <p><strong>WordPress Plugin Test</strong></p>
+            <p>This is how the org chart will look when using the <code>[org_chart]</code> shortcode in WordPress.</p>
+            <p>Test responsive design by resizing your browser window.</p>
+            <p><strong>Features:</strong> SVG-based connecting lines, responsive design, center-to-center connections</p>
+        </div>
+    </div>
+    
+    <!-- jQuery for Bootstrap -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/js/bootstrap.min.js"></script>
+    
+    <!-- WordPress Plugin JavaScript - No Lines -->
+    <script>
+    /**
+     * WP Org Chart JavaScript
+     * 
+     * This file is currently empty and ready for future JavaScript functionality.
+     * All connecting line code has been removed.
+     */
+
+    (function() {
+        'use strict';
+        
+        function initOrgChart() {
+            console.log('WP Org Chart plugin loaded - no connecting lines');
+            
+            // Add any future JavaScript functionality here
+            // No SVG or line drawing code
+        }
+        
+        // Initialize when DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initOrgChart);
+        } else {
+            initOrgChart();
+        }
+    })();
+    </script>
+</body>
+</html>
