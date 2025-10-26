@@ -95,12 +95,13 @@
           color: #CFB991;
         }
 
-        .org-chart .departments {
-          width: 100%;
-          display: inline-block;
-          clear: both;
-          margin-top: 40px;
-        }
+            .org-chart .departments {
+              width: 100%;
+              display: inline-block;
+              clear: both;
+              margin-top: 40px;
+              margin-bottom: 0; /* Remove bottom margin */
+            }
 
         /* Level 3 blocks background color */
         .org-chart .departments li .member {
@@ -113,9 +114,104 @@
           color: #000000;
         }
 
-        /* Level 3 blocks extra padding to match top blocks height */
-        .org-chart .departments li .member {
-          padding: 25px 10px;
+            /* Level 3 blocks - Add bottom connection styling */
+            .org-chart .departments li .member {
+              padding: 25px 10px 5px 10px; /* Further reduced bottom padding */
+              border-radius: 12px 12px 0 0; /* Only top corners rounded */
+              margin-bottom: 0; /* Remove bottom margin */
+            }
+
+            /* Level 4 blocks - Card design connected to level 3 */
+            .org-chart .programs li .member {
+              background: #CFB991;
+              margin-top: -15px; /* Increased negative margin for tighter connection */
+              border-top: none; /* Remove top border for seamless connection */
+              border-radius: 0 0 12px 12px; /* Only bottom corners rounded */
+              padding: 0 10px 25px 10px; /* Removed top padding completely */
+              text-align: left;
+              position: relative;
+            }
+
+            /* Level 4 blocks text color */
+            .org-chart .programs li .member h5,
+            .org-chart .programs li .member h6 {
+              color: #000000;
+            }
+
+            /* Level 4 programs container - Remove gaps */
+            .org-chart .programs {
+              width: 100%;
+              display: inline-block;
+              clear: both;
+              margin: 0 !important; /* Override general ul margin rule */
+              padding: 0; /* No padding */
+            }
+
+            /* Level 4 program list styling */
+            .org-chart .program-list {
+              list-style: none;
+              padding: 0;
+              margin: 10px 0 0 0;
+              text-align: left;
+            }
+
+            .org-chart .program-list li {
+              position: relative;
+              padding-left: 20px;
+              margin-bottom: 5px;
+              font-size: 13px;
+              color: #000000;
+            }
+
+            .org-chart .program-list li:before {
+              content: "•";
+              color: #000000;
+              font-weight: bold;
+              position: absolute;
+              left: 0;
+            }
+
+        /* Level 4 programs styling */
+        .org-chart .programs {
+          width: 100%;
+          display: inline-block;
+          clear: both;
+          margin-top: 40px;
+        }
+
+        .org-chart .programs li .member {
+          background: #F5F5F5;
+          padding: 20px 15px;
+          min-height: 200px;
+        }
+
+        .org-chart .programs li .member h5 {
+          color: #000000;
+          font-size: 16px;
+          margin-bottom: 15px;
+        }
+
+        .org-chart .program-list {
+          list-style: none;
+          padding: 0;
+          margin: 0;
+        }
+
+        .org-chart .program-list li {
+          color: #333333;
+          font-size: 12px;
+          line-height: 1.4;
+          margin-bottom: 8px;
+          padding-left: 15px;
+          position: relative;
+        }
+
+        .org-chart .program-list li:before {
+          content: "•";
+          color: #000000;
+          font-weight: bold;
+          position: absolute;
+          left: 0;
         }
 
         .org-chart .department {
@@ -127,7 +223,7 @@
 
         .org-chart .department li {
           padding-left: 25px;
-          border-bottom: 2px solid #CE8948;
+          border-bottom: 2px solid #000000;
           height: 80px;
         }
 
@@ -232,6 +328,39 @@
                           </div>  
                         </li>
                       </ul>
+                      <ul class="programs level4">
+                        <li class="col-xs-4">
+                          <div class="member">
+                            <div class="info col-xs-12">
+                              <ul class="program-list">
+                                <li>Risk-based Operations / IT / Compliance Audits</li>
+                                <li>University Hotline and Investigations</li>
+                                <li>Fraud Risk Management Program</li>
+                                <li>IT General Controls Program</li>
+                              </ul>
+                            </div>
+                          </div>  
+                        </li>
+                        <li class="col-xs-4">
+                          <div class="member">
+                            <div class="info col-xs-12">
+                              <ul class="program-list">
+                                <li>Enterprise Risk Management Program</li>
+                              </ul>
+                            </div>
+                          </div>  
+                        </li>
+                        <li class="col-xs-4">
+                          <div class="member">
+                            <div class="info col-xs-12">
+                              <ul class="program-list">
+                                <li>International Standards Organization (ISO) Program</li>
+                                <li>Business Continuity Management Program</li>
+                              </ul>
+                            </div>
+                          </div>  
+                        </li>
+                      </ul>
                     </div>
                   </figure>
                 </div>
@@ -270,7 +399,11 @@
             
             function drawOrgChartLines() {
                 const orgChartWrapper = document.querySelector('.org-chart-wrapper');
-                if (!orgChartWrapper) return;
+                if (!orgChartWrapper) {
+                    console.log('Org chart wrapper not found');
+                    return;
+                }
+                console.log('Org chart wrapper found, drawing lines...');
                 
                 // Remove existing SVG if it exists
                 const existingSvg = orgChartWrapper.querySelector('.org-chart-lines');
@@ -290,13 +423,19 @@
                 svg.style.zIndex = '1';
                 
                 orgChartWrapper.appendChild(svg);
+                console.log('SVG created and appended');
                 
                 // Get all levels
                 const level1 = orgChartWrapper.querySelector('ul.level1');
                 const level2 = orgChartWrapper.querySelector('ul.level2');
                 const level3 = orgChartWrapper.querySelector('ul.departments');
                 
-                if (!level1 || !level2 || !level3) return;
+                console.log('Levels found:', {level1: !!level1, level2: !!level2, level3: !!level3});
+                
+                if (!level1 || !level2 || !level3) {
+                    console.log('Missing required levels');
+                    return;
+                }
                 
                 // Get wrapper bounds for coordinate calculation
                 const wrapperRect = orgChartWrapper.getBoundingClientRect();

@@ -95,6 +95,72 @@ function wp_org_chart_shortcode($atts) {
                       </div>  
                     </li>
                   </ul>
+                  <ul class="programs level4">
+                    <li class="col-xs-4">
+                      <div class="member">
+                        <div class="info col-xs-12">
+                          <ul class="program-list">
+                            <li>Risk-based Operations / IT / Compliance Audits</li>
+                            <li>University Hotline and Investigations</li>
+                            <li>Fraud Risk Management Program</li>
+                            <li>IT General Controls Program</li>
+                          </ul>
+                        </div>
+                      </div>  
+                    </li>
+                    <li class="col-xs-4">
+                      <div class="member">
+                        <div class="info col-xs-12">
+                          <ul class="program-list">
+                            <li>Enterprise Risk Management Program</li>
+                          </ul>
+                        </div>
+                      </div>  
+                    </li>
+                    <li class="col-xs-4">
+                      <div class="member">
+                        <div class="info col-xs-12">
+                          <ul class="program-list">
+                            <li>International Standards Organization (ISO) Program</li>
+                            <li>Business Continuity Management Program</li>
+                          </ul>
+                        </div>
+                      </div>  
+                    </li>
+                  </ul>
+                  <ul class="programs level4">
+                    <li class="col-xs-4">
+                      <div class="member">
+                        <div class="info col-xs-12">
+                          <ul class="program-list">
+                            <li>Risk-based Operations / IT / Compliance Audits</li>
+                            <li>University Hotline and Investigations</li>
+                            <li>Fraud Risk Management Program</li>
+                            <li>IT General Controls Program</li>
+                          </ul>
+                        </div>
+                      </div>  
+                    </li>
+                    <li class="col-xs-4">
+                      <div class="member">
+                        <div class="info col-xs-12">
+                          <ul class="program-list">
+                            <li>Enterprise Risk Management Program</li>
+                          </ul>
+                        </div>
+                      </div>  
+                    </li>
+                    <li class="col-xs-4">
+                      <div class="member">
+                        <div class="info col-xs-12">
+                          <ul class="program-list">
+                            <li>International Standards Organization (ISO) Program</li>
+                            <li>Business Continuity Management Program</li>
+                          </ul>
+                        </div>
+                      </div>  
+                    </li>
+                  </ul>
                 </div>
               </figure>
             </div>
